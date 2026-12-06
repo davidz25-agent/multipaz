@@ -88,6 +88,14 @@ struct ConsentPromptScreen: View {
                         set: { viewModel.useTransactionDataRenderers = $0 }
                     )
                 )
+
+                Toggle(
+                    "Show request in details",
+                    isOn: Binding(
+                        get: { viewModel.showRequestInDetails },
+                        set: { viewModel.showRequestInDetails = $0 }
+                    )
+                )
             
                 VStack {
                     Button(action: {
@@ -105,7 +113,8 @@ struct ConsentPromptScreen: View {
                                 preselectedDocuments: [],
                                 onDocumentsInFocus: { documents in },
                                 transactionDataRendererRepository: viewModel.transactionDataRendererRepository,
-                                requesterHistory: viewModel.requesterHistory
+                                requesterHistory: viewModel.requesterHistory,
+                                consentOptions: ConsentOptions(showRequestInDetails: viewModel.showRequestInDetails)
                             )
                             if selection != nil {
                                 try? await viewModel.requesterHistory.recordShare(
@@ -878,13 +887,66 @@ private func calcRequestData(
     
     if dcqlString != nil {
         let query = try! DcqlQuery.companion.fromJsonString(dcql: dcqlString!)
-        let presentmentData = try! await query.execute(
+        let rawPresentmentData = try! await query.execute(
             presentmentSource: source,
             keyAgreementPossible: [],
             transactionDataMap: transactionDataMap,
             requesterIdentities: requester.requesterIdentities,
             appId: nil,
             origin: nil
+        )
+        let presentmentRequest: PresentmentRequest
+        if readerIdentities.isEmpty {
+            let authRequest = try! await OpenID4VP.shared.generateRequest(
+                origin: requester.origin ?? "https://verifier.multipaz.org",
+                nonce: "test-nonce-1234",
+                responseEncryptionKey: nil,
+                verifierIdentities: [],
+                responseMode: .dcApi,
+                responseUri: nil,
+                dcqlQuery: query.toJson(),
+                jsonTransactionData: [],
+                state: nil
+            )
+            presentmentRequest = PresentmentRequest.OpenID4VP(
+                request: authRequest,
+                requestJwt: nil
+            )
+        } else {
+            let signingKey = AsymmetricKey.X509CertifiedExplicit(
+                certChain: readerCertChain,
+                privateKey: readerKey,
+                algorithm: Algorithm.esp256
+            )
+            let verifierIdentity = VerifierIdentity(
+                key: signingKey,
+                clientId: "x509_san_dns:verifier.multipaz.org"
+            )
+            let signedWrapper = try! await OpenID4VP.shared.generateRequest(
+                origin: requester.origin ?? "https://verifier.multipaz.org",
+                nonce: "test-nonce-1234",
+                responseEncryptionKey: nil,
+                verifierIdentities: [verifierIdentity],
+                responseMode: .dcApi,
+                responseUri: nil,
+                dcqlQuery: query.toJson(),
+                jsonTransactionData: [],
+                state: nil
+            )
+            let signedDict = try! JSONSerialization.jsonObject(
+                with: signedWrapper.description.data(using: .utf8)!,
+                options: []
+            ) as! [String: Any]
+            let compactJwt = signedDict["request"] as! String
+            let decodedClaims = try! JsonWebSignature.shared.getInfo(jws: compactJwt).claimsSet
+            presentmentRequest = PresentmentRequest.OpenID4VP(
+                request: decodedClaims,
+                requestJwt: compactJwt
+            )
+        }
+        let presentmentData = PresentmentData(
+            useCases: rawPresentmentData.useCases,
+            request: presentmentRequest
         )
         return RequestData(
             requester: requester,
