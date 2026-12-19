@@ -47,6 +47,16 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import org.multipaz.cbor.Cbor
 import org.multipaz.cose.CoseKey
+import org.multipaz.tools.server.admin.AdminAuthService
+import org.multipaz.tools.server.admin.configureAdminEndpoints
+import org.multipaz.tools.server.issuer.IssuanceSessionStore
+import org.multipaz.tools.server.issuer.IssuerKeyService
+import org.multipaz.tools.server.issuer.IssuerNonceStore
+import org.multipaz.tools.server.issuer.OpenId4VciService
+import org.multipaz.tools.server.issuer.SystemOfRecordStore
+import org.multipaz.tools.server.issuer.TrustedWalletStore
+import org.multipaz.tools.server.issuer.configureIssuerEndpoints
+import org.multipaz.tools.server.issuer.openIssuerDatabase
 import org.multipaz.util.fromBase64Url
 import org.multipaz.util.toBase64Url
 import java.io.ByteArrayOutputStream
@@ -75,7 +85,9 @@ private fun isOAuthRedirectPath(path: String): Boolean =
     path == "/redirect" ||
         path.startsWith("/redirect/") ||
         path == "/landing" ||
-        path.startsWith("/landing/")
+        path.startsWith("/landing/") ||
+        path == "/issuer/authorize" ||
+        path == "/api/issuer/authorize-session"
 
 private const val APP_LINK_FALLBACK_HTML = """<!doctype html>
 <html lang="en">
@@ -104,6 +116,16 @@ private val SecurityHeaders = createApplicationPlugin("SecurityHeaders") {
         if (requestPath == "/healthz" ||
             requestPath.startsWith("/api/annex-a/") ||
             requestPath.startsWith("/api/openid4vp/") ||
+            requestPath.startsWith("/api/admin/") ||
+            requestPath == "/api/issuer/authorize-session" ||
+            requestPath == "/api/issuer/authorize-decision" ||
+            requestPath == "/api/issuer/preauthorized-offer" ||
+            requestPath == "/api/issuer/preview-image" ||
+            requestPath == "/issuer/challenge" ||
+            requestPath == "/issuer/par" ||
+            requestPath == "/issuer/token" ||
+            requestPath == "/issuer/nonce" ||
+            requestPath == "/issuer/credential" ||
             requestPath == "/api/verifier/certify-keys" ||
             requestPath == "/api/verifier/revocation-fetch" ||
             requestPath == "/api/wallet/http-relay" ||
@@ -115,6 +137,11 @@ private val SecurityHeaders = createApplicationPlugin("SecurityHeaders") {
             requestPath == "/api/verifier/trusted-issuers" ||
             requestPath == "/api/verifier/reader-roots" ||
             requestPath.startsWith("/verifier/reader-root/") ||
+            requestPath.startsWith("/.well-known/openid-credential-issuer") ||
+            requestPath.startsWith("/.well-known/oauth-authorization-server") ||
+            requestPath == "/issuer/iaca.pem" ||
+            requestPath == "/issuer/iaca.der" ||
+            requestPath == "/issuer/signing_certificate" ||
             (!requestPath.startsWith("/api/") && !requestPath.startsWith("/s/"))
         ) {
             call.response.headers.append(HttpHeaders.CacheControl, "no-cache")
@@ -611,7 +638,7 @@ private fun Route.configureAppLinksEndpoints(
     }
 }
 
-private fun Route.configureTrustedIssuersEndpoints(
+internal fun Route.configureTrustedIssuersEndpoints(
     trustedIssuersService: TrustedIssuersService,
 ) {
     get("/api/verifier/trusted-issuers") {
@@ -623,7 +650,7 @@ private fun Route.configureTrustedIssuersEndpoints(
     }
 }
 
-private suspend fun requireJsonContentType(call: ApplicationCall): Boolean {
+internal suspend fun requireJsonContentType(call: ApplicationCall): Boolean {
     if (!call.request.contentType().match(ContentType.Application.Json)) {
         call.respondJsonError(
             HttpStatusCode.UnsupportedMediaType,
@@ -729,6 +756,8 @@ internal fun Application.configureToolsRouting(
     appLinksService: AppLinksService = AppLinksService.createDefault(),
     revocationProxyService: RevocationProxyService = RevocationProxyService(),
     walletHttpRelayService: WalletHttpRelayService = WalletHttpRelayService(),
+    openId4VciService: OpenId4VciService? = null,
+    adminAuthService: AdminAuthService? = null,
     buildInfo: BuildInfo = BuildInfo.load(),
 ) {
     installCommonPlugins()
@@ -764,6 +793,17 @@ internal fun Application.configureToolsRouting(
         trustedIssuersService?.let {
             configureTrustedIssuersEndpoints(trustedIssuersService = it)
         }
+        openId4VciService?.let {
+            configureIssuerEndpoints(service = it, trustedProxies = trustedProxies)
+        }
+        if (openId4VciService != null && adminAuthService != null) {
+            configureAdminEndpoints(
+                authService = adminAuthService,
+                walletStore = openId4VciService.walletStore,
+                systemOfRecordStore = openId4VciService.systemOfRecordStore,
+                trustedProxies = trustedProxies,
+            )
+        }
         if (enableSpaStatic) {
             singlePageApplication {
                 useResources = true
@@ -794,12 +834,49 @@ object Main {
         val port = parseBindPort(System.getenv("PORT"))
         val buildInfo = BuildInfo.load()
         println("Starting multipaz-tools server (${buildInfo.version}, sha=${buildInfo.gitSha}) on $host:$port...")
-        val (store, readerCaService, trustedIssuersService) = runBlocking {
-            Triple(
-                ShortLinkStore.createDefault(),
-                ReaderCaService.createDefault(),
-                TrustedIssuersService.createDefault(),
-            )
+        val issuerBaseUrl = System.getenv("ISSUER_BASE_URL")?.trim()?.takeIf { it.isNotEmpty() }
+            ?: "https://tools.multipaz.org/issuer"
+        val (store, readerCaService, baseTrustedIssuersService, issuerKeyService, walletStore, sorStore, sessionStore) =
+            runBlocking {
+                val issuerStorage = openIssuerDatabase()
+                val keys = IssuerKeyService.create(storage = issuerStorage, issuerBaseUrl = issuerBaseUrl)
+                val wallets = TrustedWalletStore.create(storage = issuerStorage)
+                val sor = SystemOfRecordStore.create(storage = issuerStorage)
+                val sessions = IssuanceSessionStore.create(storage = issuerStorage)
+                ServerDeps(
+                    store = ShortLinkStore.createDefault(),
+                    readerCaService = ReaderCaService.createDefault(),
+                    trustedIssuersService = TrustedIssuersService.createDefault(),
+                    issuerKeyService = keys,
+                    walletStore = wallets,
+                    sorStore = sor,
+                    sessionStore = sessions,
+                )
+            }
+        val trustedIssuersService = baseTrustedIssuersService.withAdditionalEntries(
+            listOf(issuerKeyService.toTrustedIssuerEntryDto())
+        )
+        val openId4VciService = OpenId4VciService(
+            issuerBaseUrl = issuerBaseUrl,
+            keyService = issuerKeyService,
+            walletStore = walletStore,
+            systemOfRecordStore = sorStore,
+            sessionStore = sessionStore,
+            nonceStore = IssuerNonceStore(),
+        )
+        val adminAuthService = AdminAuthService(
+            keyService = issuerKeyService,
+            adminPassword = System.getenv("ADMIN_PASSWORD"),
+            trustedProxies = parseTrustedProxies(System.getenv("TRUSTED_PROXIES")),
+        )
+        Runtime.getRuntime().addShutdownHook(Thread {
+            adminAuthService.close()
+            issuerKeyService.close()
+        })
+        if (adminAuthService.isEnabled) {
+            println("Server Admin (/admin) enabled.")
+        } else {
+            println("Server Admin (/admin) disabled: ADMIN_PASSWORD is not configured.")
         }
         val appLinksService = AppLinksService.createDefault()
         val annexARelayService = AnnexARelayService()
@@ -817,9 +894,21 @@ object Main {
                 appLinksService = appLinksService,
                 revocationProxyService = revocationProxyService,
                 walletHttpRelayService = walletHttpRelayService,
+                openId4VciService = openId4VciService,
+                adminAuthService = adminAuthService,
                 buildInfo = buildInfo,
             )
         }
         server.start(wait = true)
     }
+
+    private data class ServerDeps(
+        val store: ShortLinkStore,
+        val readerCaService: ReaderCaService,
+        val trustedIssuersService: TrustedIssuersService,
+        val issuerKeyService: IssuerKeyService,
+        val walletStore: TrustedWalletStore,
+        val sorStore: SystemOfRecordStore,
+        val sessionStore: IssuanceSessionStore,
+    )
 }

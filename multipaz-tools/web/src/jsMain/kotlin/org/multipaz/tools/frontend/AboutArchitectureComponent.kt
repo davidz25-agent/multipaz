@@ -337,7 +337,8 @@ val AboutArchitectureComponent: FC<AboutArchitectureProps> = FC { props ->
                     "Core parsing, encoding, key generation, X.509 issuance, credential verification, and the " +
                         "opt-in Web Wallet execute locally on your device. Only narrow, explicitly scoped server " +
                         "capabilities touch multipaz-tools/server (opt-in short links, /verifier & /verifier-openid4vp " +
-                        "trust roots & test-key certification, opt-in revocation proxy, opt-in Annex A relay, " +
+                        "trust roots & test-key certification, the /issuer OpenID4VCI test issuer & /admin wallet " +
+                        "registry, opt-in revocation proxy, opt-in Annex A relay, " +
                         "opt-in OpenID4VP URI Scheme relay, opt-in Web Wallet external CORS relay, App Links " +
                         "verification metadata, and static assets / health checks), and every endpoint is " +
                         "documented below."
@@ -606,7 +607,63 @@ val AboutArchitectureComponent: FC<AboutArchitectureProps> = FC { props ->
                         "access logs, and never store, inspect, or echo query parameters such as OAuth codes.",
                 )
                 renderServerCard(
-                    title = "8. Static Assets, Health Check, Typography & Local Browser Storage",
+                    title = "8. OpenID4VCI Test Issuer (/issuer & /issuer/authorize)",
+                    badge = "Issuer Tools",
+                    triggers = "Used when wallets or developers discover OpenID4VCI metadata, run Authorization " +
+                        "Code or Pre-authorized Offer issuance flows, preview JPEG2000 portraits, or customize " +
+                        "credential data elements before issuance.",
+                    endpoints = listOf(
+                        "GET /.well-known/openid-credential-issuer/issuer",
+                        "GET /.well-known/oauth-authorization-server/issuer",
+                        "POST /issuer/challenge",
+                        "POST /issuer/par",
+                        "POST /issuer/token",
+                        "POST /issuer/nonce",
+                        "POST /issuer/credential",
+                        "GET /issuer/iaca.{pem|der}",
+                        "GET /issuer/signing_certificate",
+                        "GET /api/issuer/info",
+                        "GET /api/issuer/identities",
+                        "GET /api/issuer/draft",
+                        "POST /api/issuer/preview-image",
+                        "POST /api/issuer/preauthorized-offer",
+                        "GET /api/issuer/authorize-session",
+                        "POST /api/issuer/authorize-decision",
+                    ),
+                    dataAndRetention = "Stores a persistent P-384 IACA root (injected into " +
+                        "/api/verifier/trusted-issuers with test_only=false), rotating P-256 Document Signer key, " +
+                        "built-in synthetic identities (including Jay Peg Y2K's raw JPEG2000 portrait, decoded " +
+                        "on demand to PNG for browser preview), trusted wallet X.509 certificates, and " +
+                        "active issuance sessions in server SQLite (ISSUER_DB_PATH, owner-only 0600 permissions). " +
+                        "PAR sessions expire after 5 minutes, pre-authorized offers after 20 hours, and refresh " +
+                        "sessions after 7 days. /issuer/authorize strips query parameters from access logs and " +
+                        "responds with Cache-Control: no-store. Nonces and JWT jti replay caches live in bounded RAM.",
+                    note = "Only wallets whose X.509 wallet attestation and key attestation certificates are " +
+                        "registered in /admin are accepted; /credential enforces same-wallet binding.",
+                )
+                renderServerCard(
+                    title = "9. Server Admin — Trusted Wallet Registry (/admin)",
+                    badge = "Admin Only",
+                    triggers = "Disabled (fails closed) unless ADMIN_PASSWORD is configured on the server. " +
+                        "Used by operators to sign in and add, update, or remove trusted OpenID4VCI wallet " +
+                        "attestation and key attestation X.509 certificates.",
+                    endpoints = listOf(
+                        "GET /api/admin/status",
+                        "POST /api/admin/login",
+                        "POST /api/admin/logout",
+                        "GET /api/admin/wallets",
+                        "POST /api/admin/wallets",
+                        "PUT /api/admin/wallets/{name}",
+                        "DELETE /api/admin/wallets/{name}",
+                    ),
+                    dataAndRetention = "Uses an encrypted HttpOnly; SameSite=Strict session cookie scoped to " +
+                        "/api/admin (12-hour TTL, revocable on logout), constant-time SHA-256 password check, " +
+                        "per-IP rate limiting (5 failed attempts / 5 minutes), and X-Requested-With CSRF check. " +
+                        "Uploaded public X.509 certificates are persisted in server SQLite (ISSUER_DB_PATH) " +
+                        "and immediately reflected on /issuer and enforced across OpenID4VCI endpoints.",
+                )
+                renderServerCard(
+                    title = "10. Static Assets, Health Check, Typography & Local Browser Storage",
                     badge = "Host & Browser",
                     triggers = "Page load serves the compiled static bundle (/multipaz-tools.js) from this origin " +
                         "with a strict Content-Security-Policy (connect-src 'self'), while /healthz supports " +

@@ -1,0 +1,593 @@
+[
+  {
+    "id": "erika_mustermann",
+    "builtIn": true,
+    "portraitResource": "erika_mustermann.jpg",
+    "portraitMediaType": "image/jpeg",
+    "signatureResource": "signature_erika_mustermann.jpg",
+    "signatureMediaType": "image/jpeg",
+    "core": {
+      "family_name": "Mustermann",
+      "given_name": "Erika",
+      "birth_date": "1986-03-14",
+      "portrait_capture_date": "2024-03-01",
+      "sex": 2,
+      "birth_place": "Sample City, ZZ",
+      "address": {
+        "formatted": "123 Sample Street, Sample City, CA 90210, US",
+        "country": "US",
+        "region": "CA",
+        "locality": "Sample City",
+        "postal_code": "90210",
+        "street": "Sample Street",
+        "house_number": "123",
+        "us_county_code": "037"
+      },
+      "nationality": ["US"],
+      "utopia_id_number": "4821-9034",
+      "given_name_unicode": "Ерика",
+      "family_name_unicode": "Мустерманн"
+    },
+    "records": {
+      "mDL": {
+        "erika_mdl_1": {
+          "instance_title": "Utopia Driver License",
+          "issue_date": "2024-03-15",
+          "expiry_date": "2030-09-01",
+          "issuing_country": "US",
+          "issuing_authority": "Utopia Department of Motor Vehicles",
+          "issuing_jurisdiction": "US-CA",
+          "document_number": "987654321",
+          "administrative_number": "ADM-987654",
+          "un_distinguishing_sign": "USA",
+          "driving_privileges": [
+            {
+              "vehicle_category_code": "A",
+              "issue_date": "2024-03-15",
+              "expiry_date": "2030-09-01"
+            },
+            {
+              "vehicle_category_code": "B",
+              "issue_date": "2024-03-15",
+              "expiry_date": "2030-09-01"
+            }
+          ],
+          "height": 170,
+          "weight": 62,
+          "eye_colour": "hazel",
+          "hair_colour": "brown",
+          "organ_donor": 1
+        }
+      },
+      "naturalization": {
+        "erika_nat_1": {
+          "instance_title": "Utopia Naturalization",
+          "naturalization_date": "2018-07-04"
+        }
+      },
+      "movie": {
+        "erika_movie_1": {
+          "instance_title": "Grand Utopia Cinema — Star Odyssey",
+          "movie_title": "Star Odyssey",
+          "show_date_time": "2027-01-15T19:30",
+          "ticket_id": "TKT-481516",
+          "cinema": "Grand Utopia Cinema",
+          "movie_rating": "PG-13",
+          "theater_id": "Screen 4",
+          "seat_id": "G12",
+          "parking_option": true
+        }
+      },
+      "wholesale": {
+        "erika_wholesale_1": {
+          "instance_title": "Utopia Wholesale Gold",
+          "membership_number": "UW-204891",
+          "tier": "gold",
+          "issue_date": "2024-01-10",
+          "expiry_date": "2029-01-10"
+        }
+      },
+      "payment": {
+        "erika_payment_1": {
+          "instance_title": "Bank of Utopia Checking",
+          "issuer_name": "Bank of Utopia",
+          "account_number": "4111111111111513",
+          "payment_instrument_id": "pi-ERIKA-1513",
+          "masked_account_reference": "************1513",
+          "holder_name": "Erika Mustermann",
+          "network": "multipaz",
+          "issue_date": "2025-01-01",
+          "expiry_date": "2030-01-31"
+        }
+      }
+    }
+  },
+  {
+    "id": "max_mustermann",
+    "builtIn": true,
+    "portraitResource": "male_sample.jpg",
+    "portraitMediaType": "image/jpeg",
+    "signatureResource": "signature_max_mustermann.jpg",
+    "signatureMediaType": "image/jpeg",
+    "core": {
+      "family_name": "Mustermann",
+      "given_name": "Max",
+      "birth_date": "1984-07-22",
+      "portrait_capture_date": "2024-05-10",
+      "sex": 1,
+      "birth_place": "Berlin, DE",
+      "address": {
+        "formatted": "123 Sample Street, Sample City, CA 90210, US",
+        "country": "US",
+        "region": "CA",
+        "locality": "Sample City",
+        "postal_code": "90210",
+        "street": "Sample Street",
+        "house_number": "123",
+        "us_county_code": "037"
+      },
+      "nationality": ["DE", "US"],
+      "utopia_id_number": "5930-1128"
+    },
+    "records": {
+      "mDL": {
+        "max_mdl_1": {
+          "instance_title": "Max Driver License",
+          "issue_date": "2024-05-15",
+          "expiry_date": "2030-07-22",
+          "issuing_country": "US",
+          "issuing_authority": "Utopia Department of Motor Vehicles",
+          "issuing_jurisdiction": "US-CA",
+          "document_number": "123456789",
+          "administrative_number": "ADM-123456",
+          "un_distinguishing_sign": "USA",
+          "driving_privileges": [
+            {
+              "vehicle_category_code": "B",
+              "issue_date": "2024-05-15",
+              "expiry_date": "2030-07-22"
+            },
+            {
+              "vehicle_category_code": "C",
+              "issue_date": "2024-05-15",
+              "expiry_date": "2030-07-22"
+            }
+          ],
+          "height": 182,
+          "weight": 78,
+          "eye_colour": "blue",
+          "hair_colour": "blond"
+        }
+      },
+      "naturalization": {
+        "max_nat_1": {
+          "instance_title": "Max Naturalization",
+          "naturalization_date": "2019-11-09"
+        }
+      },
+      "movie": {
+        "max_movie_1": {
+          "instance_title": "Utopia Multiplex — Night Train",
+          "movie_title": "Night Train to Utopia",
+          "show_date_time": "2027-02-04T21:00",
+          "ticket_id": "TKT-901234",
+          "cinema": "Utopia Multiplex",
+          "movie_rating": "R",
+          "theater_id": "Hall 2",
+          "seat_id": "D7",
+          "parking_option": false
+        }
+      },
+      "wholesale": {
+        "max_wholesale_1": {
+          "instance_title": "Utopia Wholesale Platinum",
+          "membership_number": "UW-771002",
+          "tier": "platinum",
+          "issue_date": "2023-06-01",
+          "expiry_date": "2028-06-01"
+        }
+      },
+      "payment": {
+        "max_payment_personal": {
+          "instance_title": "Personal Card (****4242)",
+          "issuer_name": "Bank of Utopia",
+          "account_number": "4242424242424242",
+          "payment_instrument_id": "pi-MAX-4242",
+          "masked_account_reference": "************4242",
+          "holder_name": "Max Mustermann",
+          "network": "multipaz",
+          "issue_date": "2025-02-01",
+          "expiry_date": "2030-02-28"
+        },
+        "max_payment_corporate": {
+          "instance_title": "Corporate Card (****8811)",
+          "issuer_name": "Utopia Commercial Bank",
+          "account_number": "5500000000008811",
+          "payment_instrument_id": "pi-MAX-8811",
+          "masked_account_reference": "************8811",
+          "holder_name": "Max Mustermann",
+          "network": "multipaz",
+          "issue_date": "2025-06-01",
+          "expiry_date": "2029-06-30"
+        }
+      }
+    }
+  },
+  {
+    "id": "phileas_foggbottom",
+    "builtIn": true,
+    "portraitResource": "phileas_foggbottom.jpg",
+    "portraitMediaType": "image/jpeg",
+    "signatureResource": "signature_phileas_foggbottom.jpg",
+    "signatureMediaType": "image/jpeg",
+    "core": {
+      "family_name": "Foggbottom",
+      "given_name": "Phileas",
+      "birth_date": "1980-03-01",
+      "address": {},
+      "utopia_id_number": "8434-7599"
+    },
+    "records": {
+      "mDL": {
+        "60izy0r9dxq": {
+          "issue_date": "2001-02-01",
+          "expiry_date": "2050-02-28",
+          "issuing_country": "AD",
+          "issuing_authority": "Elbonia DMV",
+          "document_number": "24601"
+        }
+      },
+      "naturalization": {
+        "1eb411fuq21h": {}
+      },
+      "movie": {
+        "yqb5moyf13i": {
+          "instance_title": "Utopia Utopia Utopia",
+          "movie_title": "Utopia",
+          "show_date_time": "2026-04-17T12:57",
+          "ticket_id": "1234",
+          "cinema": "The nice one",
+          "movie_rating": "NR",
+          "theater_id": "XYZ",
+          "seat_id": "42",
+          "parking_option": true
+        }
+      },
+      "wholesale": {
+        "esuq8bqr40d": {
+          "instance_title": "Fogg is Loyal",
+          "membership_number": "12345",
+          "issue_date": "2025-09-26",
+          "expiry_date": "2029-01-01"
+        }
+      },
+      "payment": {
+        "io7gadqti1b": {
+          "instance_title": "Phi's payment card",
+          "issuer_name": "Bank of Utopia",
+          "payment_instrument_id": "24601",
+          "masked_account_reference": "****-1234",
+          "holder_name": "Phileas Foggbottom",
+          "issue_date": "2026-03-18",
+          "expiry_date": "2027-03-19"
+        }
+      }
+    }
+  },
+  {
+    "id": "jay_peg_y2k",
+    "builtIn": true,
+    "portraitResource": "jay_peg_y2k.jp2",
+    "portraitMediaType": "image/jp2",
+    "signatureResource": "signature_jay_peg_y2k.jpg",
+    "signatureMediaType": "image/jpeg",
+    "core": {
+      "family_name": "Y2K",
+      "given_name": "Jay Peg",
+      "birth_date": "2006-09-01",
+      "portrait_capture_date": "2026-07-30",
+      "sex": 1,
+      "birth_place": "JPEG, JP",
+      "address": {
+        "formatted": "2000 JPEG Street",
+        "country": "JP",
+        "region": "Tokyo",
+        "locality": "JPEG",
+        "postal_code": "2000",
+        "street": "JPEG Street",
+        "house_number": "2000",
+        "unit": "2000"
+      },
+      "nationality": ["JP"],
+      "utopia_id_number": "1833-0703"
+    },
+    "records": {
+      "mDL": {
+        "yvk7hz9y539": {
+          "instance_title": "Jay Peg's Driver License",
+          "issue_date": "2026-07-29",
+          "expiry_date": "2031-09-01",
+          "issuing_country": "JP",
+          "issuing_authority": "Japan DMV",
+          "document_number": "2000",
+          "driving_privileges": [
+            {
+              "vehicle_category_code": "A",
+              "issue_date": "2026-07-30",
+              "expiry_date": "2030-07-30"
+            },
+            {
+              "vehicle_category_code": "B",
+              "issue_date": "2026-07-30",
+              "expiry_date": "2030-07-30"
+            }
+          ],
+          "un_distinguishing_sign": "AFG",
+          "administrative_number": "2000",
+          "height": 180,
+          "weight": 70,
+          "eye_colour": "brown",
+          "hair_colour": "black"
+        }
+      }
+    }
+  },
+  {
+    "id": "maya_chen",
+    "builtIn": true,
+    "portraitResource": "maya_chen.jpg",
+    "portraitMediaType": "image/jpeg",
+    "signatureResource": "signature_maya_chen.jpg",
+    "signatureMediaType": "image/jpeg",
+    "core": {
+      "family_name": "Chen",
+      "given_name": "Maya",
+      "birth_date": "2011-05-15",
+      "portrait_capture_date": "2026-02-10",
+      "sex": 2,
+      "birth_place": "Utopia Bay, ZZ",
+      "address": {
+        "formatted": "42 Harbor View Rd, Utopia Bay, ZZ 10014",
+        "country": "ZZ",
+        "region": "UB",
+        "locality": "Utopia Bay",
+        "postal_code": "10014",
+        "street": "Harbor View Rd",
+        "house_number": "42"
+      },
+      "nationality": ["ZZ"],
+      "utopia_id_number": "7104-2011"
+    },
+    "records": {
+      "mDL": {
+        "maya_mdl_1": {
+          "instance_title": "Learner Permit",
+          "issue_date": "2026-05-15",
+          "expiry_date": "2029-05-15",
+          "issuing_country": "ZZ",
+          "issuing_authority": "Utopia Department of Motor Vehicles",
+          "document_number": "LP-2011515",
+          "driving_privileges": [
+            {
+              "vehicle_category_code": "AM",
+              "issue_date": "2026-05-15",
+              "expiry_date": "2029-05-15"
+            }
+          ],
+          "height": 160,
+          "weight": 50,
+          "eye_colour": "brown",
+          "hair_colour": "black"
+        }
+      },
+      "movie": {
+        "maya_movie_1": {
+          "instance_title": "Cloudland — Matinee",
+          "movie_title": "Cloudland",
+          "show_date_time": "2027-01-20T14:15",
+          "ticket_id": "TKT-201105",
+          "cinema": "Utopia Bay Cinema",
+          "movie_rating": "PG",
+          "theater_id": "Screen 2",
+          "seat_id": "C5",
+          "parking_option": false
+        }
+      },
+      "wholesale": {
+        "maya_wholesale_1": {
+          "instance_title": "Family Add-on Card",
+          "membership_number": "UW-201199",
+          "tier": "basic",
+          "issue_date": "2026-01-01",
+          "expiry_date": "2028-12-31"
+        }
+      }
+    }
+  },
+  {
+    "id": "liam_oconnor",
+    "builtIn": true,
+    "portraitResource": "liam_oconnor.jpg",
+    "portraitMediaType": "image/jpeg",
+    "signatureResource": "signature_liam_oconnor.jpg",
+    "signatureMediaType": "image/jpeg",
+    "core": {
+      "family_name": "O'Connor",
+      "given_name": "Liam",
+      "birth_date": "2007-06-15",
+      "portrait_capture_date": "2026-01-12",
+      "sex": 1,
+      "birth_place": "Dublin, IE",
+      "address": {
+        "formatted": "18 Elmwood Ave, Northside, WA 98109, US",
+        "country": "US",
+        "region": "WA",
+        "locality": "Northside",
+        "postal_code": "98109",
+        "street": "Elmwood Ave",
+        "house_number": "18",
+        "us_county_code": "033"
+      },
+      "nationality": ["IE", "US"],
+      "utopia_id_number": "6028-2007"
+    },
+    "records": {
+      "mDL": {
+        "liam_mdl_1": {
+          "instance_title": "Liam Driver License",
+          "issue_date": "2025-06-20",
+          "expiry_date": "2030-06-15",
+          "issuing_country": "US",
+          "issuing_authority": "Utopia Department of Motor Vehicles",
+          "issuing_jurisdiction": "US-WA",
+          "document_number": "DL-2007615",
+          "driving_privileges": [
+            {
+              "vehicle_category_code": "B",
+              "issue_date": "2025-06-20",
+              "expiry_date": "2030-06-15"
+            }
+          ],
+          "height": 178,
+          "weight": 72,
+          "eye_colour": "green",
+          "hair_colour": "red"
+        }
+      },
+      "naturalization": {
+        "liam_nat_1": {
+          "instance_title": "Liam Naturalization",
+          "naturalization_date": "2024-09-17"
+        }
+      },
+      "movie": {
+        "liam_movie_1": {
+          "instance_title": "Midnight Run — Late Show",
+          "movie_title": "Midnight Run",
+          "show_date_time": "2027-01-22T22:00",
+          "ticket_id": "TKT-200706",
+          "cinema": "Northside Cinema",
+          "movie_rating": "R",
+          "theater_id": "Screen 1",
+          "seat_id": "F8",
+          "parking_option": true
+        }
+      },
+      "wholesale": {
+        "liam_wholesale_1": {
+          "instance_title": "Student Membership",
+          "membership_number": "UW-200744",
+          "tier": "silver",
+          "issue_date": "2025-09-01",
+          "expiry_date": "2028-08-31"
+        }
+      },
+      "payment": {
+        "liam_payment_1": {
+          "instance_title": "Student Debit Card",
+          "issuer_name": "Bank of Utopia",
+          "account_number": "4000123456789019",
+          "payment_instrument_id": "pi-LIAM-9019",
+          "masked_account_reference": "************9019",
+          "holder_name": "Liam O'Connor",
+          "network": "multipaz",
+          "issue_date": "2025-08-01",
+          "expiry_date": "2029-08-31"
+        }
+      }
+    }
+  },
+  {
+    "id": "dorothy_vance",
+    "builtIn": true,
+    "portraitResource": "dorothy_vance.jpg",
+    "portraitMediaType": "image/jpeg",
+    "signatureResource": "signature_dorothy_vance.jpg",
+    "signatureMediaType": "image/jpeg",
+    "core": {
+      "family_name": "Vance",
+      "given_name": "Dorothy",
+      "birth_date": "1954-11-03",
+      "portrait_capture_date": "2025-04-02",
+      "sex": 2,
+      "birth_place": "Oldtown, ZZ",
+      "address": {
+        "formatted": "705 Maple Terrace, Oldtown, OR 97205, US",
+        "country": "US",
+        "region": "OR",
+        "locality": "Oldtown",
+        "postal_code": "97205",
+        "street": "Maple Terrace",
+        "house_number": "705",
+        "us_county_code": "051"
+      },
+      "nationality": ["US"],
+      "utopia_id_number": "1954-1103"
+    },
+    "records": {
+      "mDL": {
+        "dorothy_mdl_1": {
+          "instance_title": "Dorothy Driver License",
+          "issue_date": "2023-11-03",
+          "expiry_date": "2031-11-03",
+          "issuing_country": "US",
+          "issuing_authority": "Utopia Department of Motor Vehicles",
+          "issuing_jurisdiction": "US-OR",
+          "document_number": "DL-19541103",
+          "driving_privileges": [
+            {
+              "vehicle_category_code": "B",
+              "issue_date": "2023-11-03",
+              "expiry_date": "2031-11-03"
+            }
+          ],
+          "height": 163,
+          "weight": 60,
+          "eye_colour": "blue",
+          "hair_colour": "grey"
+        }
+      },
+      "naturalization": {
+        "dorothy_nat_1": {
+          "instance_title": "Dorothy Naturalization",
+          "naturalization_date": "1982-05-20"
+        }
+      },
+      "movie": {
+        "dorothy_movie_1": {
+          "instance_title": "Classic Matinee — Casablanca",
+          "movie_title": "Casablanca",
+          "show_date_time": "2027-01-18T13:00",
+          "ticket_id": "TKT-195411",
+          "cinema": "Oldtown Playhouse",
+          "movie_rating": "PG",
+          "theater_id": "Main Stage",
+          "seat_id": "A10",
+          "parking_option": true
+        }
+      },
+      "wholesale": {
+        "dorothy_wholesale_1": {
+          "instance_title": "Senior Elite Card",
+          "membership_number": "UW-195488",
+          "tier": "elite",
+          "issue_date": "2020-01-01",
+          "expiry_date": "2030-12-31"
+        }
+      },
+      "payment": {
+        "dorothy_payment_1": {
+          "instance_title": "Bank of Utopia Reserve",
+          "issuer_name": "Bank of Utopia",
+          "account_number": "4532015112836565",
+          "payment_instrument_id": "pi-DOROTHY-6565",
+          "masked_account_reference": "************6565",
+          "holder_name": "Dorothy Vance",
+          "network": "multipaz",
+          "issue_date": "2024-11-01",
+          "expiry_date": "2029-11-30"
+        }
+      }
+    }
+  }
+]

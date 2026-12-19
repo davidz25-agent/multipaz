@@ -117,3 +117,21 @@ At startup, the server resolves the app-links configuration JSON in the followin
 3. Bundled `/default_applinks.json` resource (registers `org.multipaz.testapp` and `org.multipaz.testapp.red` with the checked-in `samples/testapp/devkey.keystore` SHA-256 fingerprint, plus the configured iOS app identifiers).
 
 Each Android entry specifies `"package_name"` and `"sha256_cert_fingerprints"`; the server emits one Digital Asset Links object per `(package_name, fingerprint)` pair.
+
+#### OpenID4VCI Test Issuer (`/issuer`) & Server Admin (`/admin`)
+
+`multipaz-tools/server` embeds a real OpenID4VCI 1.0 test issuer at `/issuer` (with a standalone mobile-friendly consent sheet at `/issuer/authorize`) supporting all 10 Multipaz/Utopia credential configurations across both Authorization Code Flow (PAR + PKCE S256 + DPoP + client attestation) and Pre-authorized Offer Flow (with optional `tx_code`), plus wire-level data element customization and JPEG2000 portrait preview decoding.
+
+- **Persistent Issuer Keys:** On first boot, `IssuerKeyService` generates and persists a P-384 IACA root certificate and rotating P-256 Document Signer key in `ISSUER_DB_PATH` (default `data/issuer.db`, created with `0700`/`0600` POSIX permissions). The IACA root is automatically injected into `/api/verifier/trusted-issuers` with `test_only: false` so `/verifier` and `/verifier-openid4vp` trust credentials minted by `/issuer`.
+- **Trusted Wallets & Server Admin (`/admin`):** OpenID4VCI requests require both a Wallet Attestation X.509 certificate and a Key Attestation X.509 certificate registered under the wallet's name, enforcing same-wallet binding at `/issuer/credential`. Manage wallets through `/admin` after setting `ADMIN_PASSWORD` (if unset, `/admin` fails closed).
+- **Local testing:**
+  ```bash
+  ADMIN_PASSWORD=devpass ISSUER_BASE_URL=http://localhost:8012/issuer \
+    ./gradlew :multipaz-tools:server:run
+  ```
+- **Environment variables:**
+  - `ISSUER_BASE_URL` — canonical issuer base URL (default `https://tools.multipaz.org/issuer`).
+  - `ADMIN_PASSWORD` — enables `/admin` login (`HttpOnly; SameSite=Strict` cookie + CSRF header + per-IP rate limiting).
+  - `ISSUER_DB_PATH` — SQLite path for issuer keys, wallets, identities, and sessions (default `data/issuer.db`).
+  - `ISSUER_IACA_PKCS12` / `ISSUER_IACA_PASSPHRASE` — optional base64 PKCS#12 override for the issuer IACA root.
+  - `ISSUER_WALLETS_FILE` — optional JSON seed file loaded on first boot when the wallet table is empty.

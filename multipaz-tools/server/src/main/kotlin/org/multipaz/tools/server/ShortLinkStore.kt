@@ -218,6 +218,8 @@ class ShortLinkStore private constructor(
             "/keydecoder",
             "/wallet",
             "/web-wallet",
+            "/admin",
+            "/issuer/authorize",
             "/redirect",
             "/landing",
             "/.well-known",
